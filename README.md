@@ -1,0 +1,2 @@
+# Multiple_Stock_Pick_Efficient_Frontier
+Effiecient frontier illusitration with picked stocks
