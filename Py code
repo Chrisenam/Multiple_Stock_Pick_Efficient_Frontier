@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import yfinance as yf
 
-# 1. Fetch stock data
+# stock data
 tickers = ['AAPL', 'MSFT', 'GOOGL', 'AMZN']
 
 data = yf.download(
@@ -19,13 +19,13 @@ if isinstance(data.columns, pd.MultiIndex):
 else:
     prices = data
 
-# 2. Returns and covariance. Returns as percentage change
+# Returns and covariance
 returns = prices.pct_change().dropna()
 
 mean_returns = returns.mean() * 252        # annualized
 cov_matrix = returns.cov() * 252           # annualized
 
-# 3. Portfolio simulation
+# Portfolio sim
 np.random.seed(42)
 
 num_portfolios = 10000
@@ -52,7 +52,7 @@ for i in range(num_portfolios):
     results[2, i] = sharpe_ratio
 
 
-# 4. Results DataFrame
+# DataFrame
 results_df = pd.DataFrame(
     results.T,
     columns=['Return', 'Volatility', 'Sharpe Ratio'])
@@ -60,7 +60,7 @@ results_df = pd.DataFrame(
 weights_df = pd.DataFrame(weights_record, columns=tickers)
 
 
-# 5. Max Sharpe portfolio
+# Max Sharpe portfolio
 max_sharpe_idx = results_df['Sharpe Ratio'].idxmax()
 
 max_sharpe_port = results_df.loc[max_sharpe_idx]
